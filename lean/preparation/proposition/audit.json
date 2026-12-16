@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "无边禁图在 n 足够大时嵌入每个宿主，阈值与无可行宿主时的极值数均为零。有限个小 n 不影响结果。",
+      "clause": "extremal-number",
+      "conclusion": "有边时，从极值宿主删边可得每个更小边数也可行。下一整数即强制阈值，归一化差 1/n^α 趋于零。",
+      "definitions": "固定 Mathlib 的 extremalNumber 在 Fin n 上按 G.Free 取边数的上确界，Copy 是保边的顶点单射。",
+      "dependencies": "已核读固定 Mathlib 提交的 Extremal/Basic.lean 和 Copy.lean，边数定义与普通子图释义直接对应。",
+      "hypotheses": "有边的禁图使空边宿主可行。对 n 至少为禁图顶点数，完全宿主确保强制阈值真实存在。",
+      "nonvacuity": "以三顶点路径为禁图时极值宿主可以直接取最大匹配，普通子图自由的边数确为 ⌊n/2⌋。",
+      "quantifiers": "对每个自然数 n 在所有恰有 n 个顶点的简单宿主中取最大边数，外部量化的 G 在整个序列中固定。",
+      "scope_and_credit": "该定义落实 Er81 第 III 节开头的强制阈值，与 Erdős 在式（1）采用的归一化具有相同极限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α 等于 1 时必须给出见证，α 等于 2 时蕴涵的范围前提不成立。式（1）的偏移范围是 [0,1)。",
+      "clause": "rational-exponent",
+      "conclusion": "给定满足范围的 α 就要求一个正有限比值极限，允许随 α 更换图和常数。",
+      "definitions": "Lean 用 ℚ 约束输入并以标准强制转换作用于实数幂，保存有理指数本身与实值归一化的区别。",
+      "dependencies": "归一化采用实数上的幂和有理数到实数的标准转换，依赖只来自固定目标导入的 Mathlib。",
+      "hypotheses": "Lean 的两个前提顺次写出 1 ≤ α 和 α < 2，与第二问的闭下端、开上端一致。",
+      "nonvacuity": "取 α 为 1 或 3/2，两条范围前提都成立，命题对这两个指数均提出实际见证要求。",
+      "quantifiers": "全称量化在图和常数的存在量词之前，每个范围内的有理数都可以有自己的见证。",
+      "scope_and_credit": "原出处同段第一问给定图后询问指数的有理性。冻结稿采用第二问先给有理指数的实现性方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许所有有限顶点数。无边禁图和只有一条边的禁图极值数最终为零，正极限会排除这些候选见证。",
+      "clause": "fixed-graph-and-constant",
+      "conclusion": "同一个有限简单二部图和同一个正实数贯穿整个自然数序列，因此见证满足原文的单图条件。",
+      "definitions": "有限简单禁图可重标到 Fin q。IsBipartite 表达存在二部划分，实常数 c 满足严格正性。",
+      "dependencies": "固定 Mathlib 的 IsBipartite 与存在二部划分等价。SimpleGraph 排除自环，Fin q 保证有限。",
+      "hypotheses": "二部条件施加于禁图 G。普通图兰数在任意简单宿主上取极值，和原文定义的宿主范围一致。",
+      "nonvacuity": "三顶点路径是具体的有限简单二部禁图，对指数 1 可取 c 为 1/2。",
+      "quantifiers": "在给定 α 后一次选定 q、G 和 c，存在量词都在归一化序列对 n 的绑定之外。",
+      "scope_and_credit": "2026 年 Conlon 等论文第 2.4 节在该范围内为每个指数构造一个固定二部图，并给出其增长阶。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分母在 n 等于零处的定义不影响尾序列。指数 1 的路径例给出 1/2，两条综述定理给出其他内点的首项常数。",
+      "clause": "normalized-limit",
+      "conclusion": "归一化比值实际收敛到 c，等价于带正首项常数的幂渐近式。同阶上下界只给出正的下界和有限上界。",
+      "definitions": "把自然数边数转换为实数，除以 n 的实数指数幂。自然数的 atTop 和实数的 nhds c 表达数列收敛。",
+      "dependencies": "收敛谓词、自然数的 atTop 滤子、实数邻域与实数幂均由 Mathlib 提供。冻结文本核对未涉及编译判断。",
+      "hypotheses": "α 的范围保证 n 充分大时归一化分母为正且趋于无穷。又由 0 < c 得到正有限极限。",
+      "nonvacuity": "Füredi 与 Simonovits 的综述定理 3.4 和 3.18 分别给出四圈与 K₃,₃ 的首项和严格低阶误差。",
+      "quantifiers": "c 在选定图之后与之共同充当存在见证，Tendsto 的函数在所有趋向无穷的自然数 n 上使用该见证。",
+      "scope_and_credit": "Bukh 与 Conlon 的定理 1.1 给禁图族同阶界。Conlon 等定理 1.2 给单图同阶界，论文将这一证明归于 Epoch AI。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "03396146ab2f35eb0d9604a505ffbb8947281b97370e98995ca97831155fdc36",
+  "repository": "lean4human/L4H-20261216-074520-E4F7-SingleBipartiteGraphRealizesEachRationalTuranExponent",
+  "reviewer_operation": "site-review-HA5kzDnJPefTZG2Lq0CyqXD5Qm0RP3xHqp3qJdzECkg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1981 年作者版 PDF 第 6 页、第 III 节第 2 项式（1）下的第二问为 “Is it true that for every rational α, 1 ≤ α < 2 there is a 𝒢 satisfying (1)?” 同项先设 𝒢 为二部图，式（1）要求正有限比值极限。第二问的区间对应总指数，式（1）的偏移量为总指数减一。冻结双语题面和 Lean 命题在该有理区间内逐个选定一个图和一个正实常数。原文强制阈值与普通子图极值数加一的对应以及无边图的零极限，保证替换计数定义后仍能用该命题或其否定回答完整子问。1981 记录为所引版本年份。论文署名 Paul Erdős，段首明确将该组问题归于他与 Miklós Simonovits。Conlon 等 2026 年论文的定理 1.2 与第 2.4 节证明单图同阶界，指数低于 2 时见证为二部图。所核引文未给出全范围的正有限比值极限证明或否证。普通背景引文和图论、Erdős 问题、论文、开放问题四项分类与上述范围相符。",
+  "source_digest": "4912fddbea800a5ed4d24c8a7a72e92ca4d7ea1fd6d20c519709f73ee47e8132",
+  "target_id": "proposition"
+}

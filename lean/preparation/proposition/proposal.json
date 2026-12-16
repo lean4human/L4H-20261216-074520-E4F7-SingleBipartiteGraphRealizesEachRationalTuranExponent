@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $G$, write $\\operatorname{ex}(n,G)$ for the maximum number of edges in a simple graph on $n$ vertices that contains no copy of $G$ as an ordinary subgraph.",
+      "id": "extremal-number",
+      "lean_fragment": "SimpleGraph.extremalNumber n G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every rational number $\\alpha$ with $1\\le \\alpha<2$",
+      "id": "rational-exponent",
+      "lean_fragment": "∀ α : ℚ, 1 ≤ α → α < 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist a finite simple bipartite graph $G$ and a real constant $c>0$",
+      "id": "fixed-graph-and-constant",
+      "lean_fragment": "∃ (q : ℕ) (G : SimpleGraph (Fin q)) (c : ℝ),\n      G.IsBipartite ∧ 0 < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^{\\alpha}}=c\\;?\n$$",
+      "id": "normalized-limit",
+      "lean_fragment": "Filter.Tendsto\n          (fun n : ℕ => (SimpleGraph.extremalNumber n G : ℝ) / (n : ℝ) ^ (α : ℝ))\n          Filter.atTop (nhds c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c04cf66427d0a56091c9e522ab4e7f2a3408ca07",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the question as a closed proposition. It represents the forbidden graph on a finite vertex type, uses the ordinary subgraph extremal number, and expresses convergence to a positive real constant.",
+      "credit": "Paul Erdős published the question in 1981 and introduced this group of problems as joint with Miklós Simonovits. Boris Bukh and David Conlon proved the order-of-growth result for finite forbidden families. Conlon, Janzer, Jiang, Kim, Lee, Liu, Longbrake, and Yepremyan present the single-graph order-of-growth proof credited to Epoch AI.",
+      "motivation": "The realization question asks which growth exponents can come from forbidding a single finite bipartite graph. It asks for a leading constant, so the normalized extremal edge count must converge.",
+      "statement": "For a finite simple graph $G$, write $\\operatorname{ex}(n,G)$ for the maximum number of edges in a simple graph on $n$ vertices that contains no copy of $G$ as an ordinary subgraph.\n\nFor every rational number $\\alpha$ with $1\\le \\alpha<2$, do there exist a finite simple bipartite graph $G$ and a real constant $c>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^{\\alpha}}=c\\;?\n$$",
+      "title": "Realizing every rational Turán exponent with a positive limit for a single bipartite graph"
+    },
+    "zh": {
+      "contribution": "Lean 将实现性子问写为闭合命题。它使用有限顶点类型、普通子图意义下的极值数，并要求归一化边数收敛到一个正实常数。",
+      "credit": "Paul Erdős 在 1981 年的独著中将这组问题归于他与 Miklós Simonovits。Boris Bukh 与 David Conlon 给出了有限禁图族的增长阶结果。Conlon、Janzer、Jiang、Kim、Lee、Liu、Longbrake 与 Yepremyan 在论文中阐述了归功于 Epoch AI 的单图增长阶证明。",
+      "motivation": "这道实现性问题询问，禁止出现一个固定的有限二部图时，哪些指数能成为极值边数的增长指数。原问还要求归一化边数收敛到一个正的首项常数。",
+      "statement": "对有限简单图 $G$，记 $\\operatorname{ex}(n,G)$ 为所有含 $n$ 个顶点且不含 $G$ 作为普通子图的简单图的最大边数。\n\n对每个满足 $1\\le \\alpha<2$ 的有理数 $\\alpha$，是否都存在一个有限简单二部图 $G$ 和一个实常数 $c>0$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^{\\alpha}}=c\\;?\n$$",
+      "title": "用单个二部禁图以正有限极限实现每个有理图兰指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-074520-E4F7-SingleBipartiteGraphRealizesEachRationalTuranExponent",
+  "review_scope": {
+    "boundary_cases": "包含指数 1，三顶点路径给出常数 1/2。排除指数 2。有限个小 n 的值不影响 atTop 极限。无边禁图和单边禁图的极值数最终为零。",
+    "correspondence": {
+      "conclusion": "对选定的图除以 n 的 α 次幂，所得自然数索引序列收敛到所选的正实数。实数类型已表达常数有限。",
+      "correspondence": "式（1）的指数写作一加偏移，段落第二问的 α 代表总指数。两种边数的归一化差在该范围内趋于零。中英题面与冻结目标采用同一总指数。",
+      "definitions": "Mathlib 的 extremalNumber 针对恰有 n 个顶点的简单宿主，以保边单射表述普通子图。原文强制阈值在禁图有边且 n 充分大时为极值数加一。",
+      "hypotheses": "对有理数 α 施加 1 ≤ α < 2，见证是一个有限简单二部图以及一个大于零的实数。",
+      "reviewer": "site-review-HA5kzDnJPefTZG2Lq0CyqXD5Qm0RP3xHqp3qJdzECkg",
+      "scope": "仅审核已编号的实现性子问。有限禁图族同阶和单图同阶属于背景结果。审核检查命题对应、来源和元数据，Lean 准入由站点及题仓 CI 验收。",
+      "source_statement": "Er81 第 III 节第 2 项，期刊第 30 页，作者存档 PDF 第 6 页。式（1）下以 “Is the” 开头段落的第二问承接同项的二部图条件与正有限比值极限。"
+    },
+    "dependencies": "量词和标准 Mathlib 图论定义直接来自 import Mathlib。使用固定版本的 extremalNumber、Copy 和 IsBipartite 定义核对语义。KaTeX 0.19.1 成功解析两种语言的 47 处公式。",
+    "domains": "有理数 α 以实数幂参与归一化。q 与 n 是自然数。Fin q 标号所有有限简单禁图，极值数中的 Fin n 标号全部简单宿主。",
+    "nonvacuity": "例如 1 与 3/2 都进入范围。P₃、C₄ 和 K₃,₃ 分别在指数 1、3/2 和 5/3 给出正有限极限，说明所需见证在若干指数上确实存在。",
+    "preparer": "site-publication-c04cf66427d0a56091c9e522ab4e7f2a3408ca07",
+    "reviewer": "site-review-HA5kzDnJPefTZG2Lq0CyqXD5Qm0RP3xHqp3qJdzECkg",
+    "source_sha256": "4912fddbea800a5ed4d24c8a7a72e92ca4d7ea1fd6d20c519709f73ee47e8132",
+    "target_digest": "a2aefe902c66a301bb10ffbdbbf2bd225c1a0f294c02ae7c9557536d7714ccb1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Miklós Simonovits"
+    ],
+    "locator": "Paul Erdős, On the combinatorial problems which I would most like to see solved, Combinatorica 1 (1981), 25–42. DOI 10.1007/BF02579174. Journal p. 30, author-archive PDF p. 6, Section III, item 2. The second question in the paragraph beginning “Is the” below equation (1).",
+    "path": "README.md",
+    "prior_credit": "Erdős introduces this group of problems as joint work with Simonovits. Bukh and Conlon obtained order-of-growth bounds for finite forbidden families. Conlon, Janzer, Jiang, Kim, Lee, Liu, Longbrake, and Yepremyan present a proof originating at Epoch AI of the same order-of-growth statement for a single graph. The survey of Füredi and Simonovits records positive-limit examples for the four-cycle and the complete bipartite graph with three vertices in each part.",
+    "revision": "c04cf66427d0a56091c9e522ab4e7f2a3408ca07",
+    "sha256": "4912fddbea800a5ed4d24c8a7a72e92ca4d7ea1fd6d20c519709f73ee47e8132"
+  },
+  "source_digest": "4912fddbea800a5ed4d24c8a7a72e92ca4d7ea1fd6d20c519709f73ee47e8132",
+  "sources": {
+    "README.md": {
+      "sha256": "4912fddbea800a5ed4d24c8a7a72e92ca4d7ea1fd6d20c519709f73ee47e8132"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ α : ℚ, 1 ≤ α → α < 2 →\n    ∃ (q : ℕ) (G : SimpleGraph (Fin q)) (c : ℝ),\n      G.IsBipartite ∧ 0 < c ∧\n        Filter.Tendsto\n          (fun n : ℕ => (SimpleGraph.extremalNumber n G : ℝ) / (n : ℝ) ^ (α : ℝ))\n          Filter.atTop (nhds c)\n",
+    "state": "preparing",
+    "target_digest": "a2aefe902c66a301bb10ffbdbbf2bd225c1a0f294c02ae7c9557536d7714ccb1"
+  },
+  "target_id": "proposition"
+}
