@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-074520-E4F7-SingleBipartiteGraphRealizesEachRationalTuranExponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a2aefe902c66a301bb10ffbdbbf2bd225c1a0f294c02ae7c9557536d7714ccb1",
+      "source": {
+        "revision": "727842e7d344a3d978c68c7ff9bdb537597bf78a",
+        "path": "README.md",
+        "sha256": "ccb9e30cfdbed366b9c19d3db80f9f1e6ba20df3812a911d30e95e02ade78639",
+        "authors": [
+          "Paul Erdős",
+          "Miklós Simonovits"
+        ],
+        "locator": "Paul Erdős, On the combinatorial problems which I would most like to see solved, Combinatorica 1 (1981), 25–42. DOI 10.1007/BF02579174. Journal p. 30, author-archive PDF p. 6, Section III, item 2. The second question in the paragraph beginning “Is the” below equation (1).",
+        "prior_credit": "Erdős introduces this group of problems as joint work with Simonovits. Bukh and Conlon obtained order-of-growth bounds for finite forbidden families. Conlon, Janzer, Jiang, Kim, Lee, Liu, Longbrake, and Yepremyan present a proof originating at Epoch AI of the same order-of-growth statement for a single graph. The survey of Füredi and Simonovits records positive-limit examples for the four-cycle and the complete bipartite graph with three vertices in each part."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, write $\\operatorname{ex}(n,G)$ for the maximum number of edges in a simple graph on $n$ vertices that contains no copy of $G$ as an ordinary subgraph.\n\nFor every rational number $\\alpha$ with $1\\le \\alpha<2$, do there exist a finite simple bipartite graph $G$ and a real constant $c>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^{\\alpha}}=c\\;?\n$$",
+          "title": "Realizing every rational Turán exponent with a positive limit for a single bipartite graph",
+          "value": "The formal statement asks for a single forbidden graph realizing each rational exponent, with a convergent normalized edge count and a positive limiting constant."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$，记 $\\operatorname{ex}(n,G)$ 为所有含 $n$ 个顶点且不含 $G$ 作为普通子图的简单图的最大边数。\n\n对每个满足 $1\\le \\alpha<2$ 的有理数 $\\alpha$，是否都存在一个有限简单二部图 $G$ 和一个实常数 $c>0$，使得\n$$\n\\lim_{n\\to\\infty}\\frac{\\operatorname{ex}(n,G)}{n^{\\alpha}}=c\\;?\n$$",
+          "title": "用单个二部禁图以正有限极限实现每个有理图兰指数",
+          "value": "这个命题要求每个有理指数都能由单个禁图实现，且归一化后的最大边数序列收敛到一个正实数。"
+        }
+      }
+    }
+  }
 }
